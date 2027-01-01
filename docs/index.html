@@ -264,23 +264,21 @@
         <div>
           <p class="kicker">Quick start</p>
           <h2 id="start-title">Install once, then research.</h2>
-          <p class="section-lead">Default mode is Plan A. Install from Releases, point <code>llama_binary</code> (in <code>config/roles.local.toml</code> or <code>LLAMA_BINARY</code>) at a built llama-server, download the GGUFs, then bring services up. Docker is required for SearXNG.</p>
+          <p class="section-lead">Default mode is Plan A. One command installs prereqs, the release package, llama-server, optional GGUFs, config, and SearXNG on Linux x86_64/arm64 and macOS arm64.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/keepdevops/autonomous-researcher/releases">Download release</a>
             <a class="btn btn-ghost" href="https://github.com/keepdevops/autonomous-researcher/blob/main/INSTALL.md">Install guide</a>
           </div>
         </div>
         <div>
-          <pre class="pre" tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/keepdevops/autonomous-researcher/main/install.sh | bash
-# set llama_binary in config/roles.local.toml (or LLAMA_BINARY)
-ar-download-models
-ar-start-all "What changed in Python 3.13?"
-ar-stop
+          <pre class="pre" tabindex="0"><code>curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash
 
-# or start Plan A pieces manually
-DETACH=1 ar-start-searxng
+# skip ~22 GB GGUFs during install
+curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash -s -- --yes --no-models
+
+ar-download-models
 ar-start-bots
-ar-run "Summarize the latest on &lt;topic&gt;"
+ar-run "What changed in Python 3.13?"
 ar-serve   # web UI on http://127.0.0.1:8800</code></pre>
           <p class="fine" style="margin-top:0.85rem">An accepted eval is already committed for the default config. After changing roles, prompts, or the verify threshold, re-accept with <code>.venv/bin/python -m eval gate --accept</code> (bots up), or set <code>RESEARCH_SKIP_EVAL=1</code> to proceed with an unevaluated stamp. Legacy single-model mode: <code>RESEARCH_MODE=legacy</code> with <code>./start-llm.sh</code> on <code>:8081</code>.</p>
         </div>

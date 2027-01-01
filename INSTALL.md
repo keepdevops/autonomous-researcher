@@ -2,17 +2,58 @@
 
 This repository publishes install material and release packages. Application source is not included in the git tree.
 
-## Quick install (Linux)
-
-When a release asset is available:
+## One-command install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/keepdevops/autonomous-researcher/main/install.sh | bash
+curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash
 ```
 
-The script downloads the latest matching asset from [keepdevops/autonomous-researcher Releases](https://github.com/keepdevops/autonomous-researcher/releases), unpacks it under `~/.autonomous-researcher`, creates a Python virtualenv, installs `requirements.txt`, and places launcher scripts in `~/.local/bin` (or `AUTONOMOUS_RESEARCHER_BIN_DIR`).
+Supported platforms: **Linux x86_64**, **Linux arm64**, **macOS arm64**.
 
-Make sure `~/.local/bin` is on your `PATH`.
+What the installer does:
+
+1. Detects OS/arch.
+2. Installs missing prereqs (asks once before sudo; `--yes` skips the prompt):
+   - Python 3.11+ and venv (`apt`/`dnf`, or Homebrew on macOS)
+   - Docker Engine + Compose (get.docker.com on Linux; on macOS, Colima + Docker via Homebrew, or an existing Docker Desktop)
+   - llama.cpp `llama-server` (prebuilt from [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp/releases) for the OS/arch, or a source build if no asset exists)
+3. Downloads the latest release package into `~/.autonomous-researcher`, creates a venv, and installs Python deps.
+4. Writes `config/roles.local.toml` (`llama_binary`) and `~/.autonomous-researcher/env.sh`.
+5. Downloads default Plan A GGUFs into `MODEL_DIR` (about **22 GB** total) unless you pass `--no-models`.
+6. Starts SearXNG, runs a health check, and installs `ar-*` launchers in `~/.local/bin`.
+
+### Flags
+
+| Flag | Meaning |
+|------|---------|
+| `--yes` / `-y` | Do not prompt before sudo / model download confirmation |
+| `--no-models` | Skip GGUF download (warns about size; run `ar-download-models` later) |
+| `--version [X.Y.Z]` | Print installer version, or install a specific release tag |
+| `--uninstall` | Stop SearXNG, remove `~/.autonomous-researcher` and launchers |
+
+Examples:
+
+```bash
+curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash -s -- --yes
+curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash -s -- --yes --no-models
+curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash -s -- --uninstall
+```
+
+Re-running the installer upgrades/repairs in place (idempotent).
+
+## After install
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+# or: source ~/.autonomous-researcher/env.sh
+
+ar-download-models          # if you used --no-models
+ar-start-bots               # needs GGUFs + enough RAM/VRAM
+ar-run "What changed in Python 3.13?"
+ar-serve                    # http://127.0.0.1:8800
+```
+
+SearXNG listens on `http://127.0.0.1:8888` after a successful install.
 
 ## Manual download
 
@@ -33,24 +74,10 @@ Asset naming used by `install.sh`:
 
 | Platform | Asset pattern |
 |----------|---------------|
-| Linux (Python package) | `autonomous-researcher-<version>.tar.gz` |
+| Linux / macOS (Python package) | `autonomous-researcher-<version>.tar.gz` |
 | Linux x86_64 (alternate name) | `autonomous-researcher-*-linux-x86_64.tar.gz` |
 
-Only platforms that have a published asset are supported for scripted install.
-
-## System requirements
-
-Requirements match the upstream build and run setup documented in the source README and product page.
-
-### Runtime
-
-- Python 3.11+ (Plan A uses `tomllib`)
-- On Debian/Ubuntu, install `python3-venv` (for example `python3.12-venv`) so `install.sh` can create a virtualenv
-- Docker, for SearXNG (`ar-start-searxng` / `start-searxng.sh`)
-- A built llama.cpp `llama-server` binary, set via `config/roles.local.toml` (`llama_binary`) or `LLAMA_BINARY`
-- Plan A GGUFs from package `config/models.json` (download with `ar-download-models`)
-
-### Ports (defaults)
+## Ports (defaults)
 
 | Service | Port |
 |---------|------|
@@ -62,25 +89,6 @@ Requirements match the upstream build and run setup documented in the source REA
 | Planner | `8086` |
 | Web UI | `8800` |
 | Legacy single LLM | `8081` |
-
-## After install
-
-```bash
-# Point llama_binary at your llama-server (config/roles.local.toml or LLAMA_BINARY)
-ar-download-models
-ar-start-all "What changed in Python 3.13?"
-ar-stop
-
-# Or start pieces manually
-DETACH=1 ar-start-searxng
-ar-start-bots
-ar-run "Summarize the latest on <topic>"
-ar-serve   # http://127.0.0.1:8800
-```
-
-Legacy single-model mode: `RESEARCH_MODE=legacy` with `ar-start-llm` on `:8081`.
-
-Docker Compose in the package can bring up SearXNG (and optional YaCy) with the researcher web UI; Plan A bot servers still run on the host.
 
 ## Product site
 

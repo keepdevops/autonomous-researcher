@@ -8,24 +8,24 @@ This repository holds the public website and installation material. Runnable pac
 
 ## Install
 
-Quick install on Linux when a matching release asset is published:
+One-command install (Linux x86_64/arm64, macOS arm64):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/keepdevops/autonomous-researcher/main/install.sh | bash
+curl -fsSL https://keepdevops.github.io/autonomous-researcher/install.sh | bash
 ```
 
-Or download a package from [Releases](https://github.com/keepdevops/autonomous-researcher/releases). Full steps: [INSTALL.md](INSTALL.md).
+The installer installs missing prereqs (Python 3.11+ / venv, Docker for SearXNG, llama.cpp `llama-server`), downloads the release package, optionally fetches Plan A GGUFs (~22 GB), writes config, starts SearXNG, and adds `ar-*` launchers. Use `--yes` to skip the sudo prompt, `--no-models` to skip GGUFs.
+
+Full steps and flags: [INSTALL.md](INSTALL.md). Releases: [github.com/keepdevops/autonomous-researcher/releases](https://github.com/keepdevops/autonomous-researcher/releases).
 
 ## System requirements
 
 - Python 3.11+ (`tomllib` is required for Plan A config)
-- llama.cpp `llama-server` binary (`llama_binary` in `config/roles.local.toml`, or `LLAMA_BINARY`)
-- Plan A GGUF models listed in the package `config/roles.toml` / `config/models.json` (under `MODEL_DIR`, default `~/test-llama/models`)
-- Docker for SearXNG on `:8888` (YaCy on `:8090` is optional)
+- llama.cpp `llama-server` (installer fetches a prebuilt binary when available)
+- Plan A GGUF models from `config/models.json` (default `MODEL_DIR` under `~/.autonomous-researcher/models`)
+- Docker Engine for SearXNG on `:8888` (YaCy on `:8090` is optional)
 - Web UI on `:8800` when using `ar-serve`
 - Legacy mode only: a single GGUF via `ar-start-llm` on `:8081`
-
-See [INSTALL.md](INSTALL.md) for install options and startup commands.
 
 ## License
 
