@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    autonomous-researcher product page for GitHub Pages (docs/ folder).
+    Copy is grounded in README.md and docs/ARCHITECTURE.md , no invented features.
+    Visual language matches Cofiswarm Desktop so the Coficube product family feels consistent.
+  -->
+  <title>autonomous-researcher | Local research with cited Markdown reports</title>
+  <meta name="description" content="Research a question with a local language model that searches the web, reads pages, and writes a cited Markdown report. Local llama.cpp inference and a local SearXNG instance , no cloud LLM APIs.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Bret Kuhne, Coficube LLC">
+  <link rel="canonical" href="https://keepdevops.github.io/autonomous-researcher/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="autonomous-researcher">
+  <meta property="og:title" content="autonomous-researcher">
+  <meta property="og:description" content="Research a question with a local language model that searches the web, reads pages, and writes a cited Markdown report.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://keepdevops.github.io/autonomous-researcher/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="autonomous-researcher">
+  <meta name="twitter:description" content="Research a question with a local language model that searches the web, reads pages, and writes a cited Markdown report.">
+  <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "autonomous-researcher",
+    "applicationCategory": "DeveloperApplication",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "isAccessibleForFree": true,
+    "url": "https://keepdevops.github.io/autonomous-researcher/",
+    "codeRepository": "https://github.com/keepdevops/autonomous-researcher",
+    "description": "Research a question with a local language model that searches the web, reads pages, and writes a cited Markdown report.",
+    "author": {
+      "@type": "Person",
+      "name": "Bret Kuhne",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Coficube LLC"
+      }
+    }
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#10161c"/>
+          <path d="M8 16.2 L16 9.5 M8 16.2 L16 22.8 M16 9.5 L24 16.2 M16 22.8 L24 16.2" stroke="#00ccff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="8" cy="16.2" r="2.4" fill="#00ccff"/>
+          <circle cx="16" cy="9.5" r="2.4" fill="#00ff9d"/>
+          <circle cx="16" cy="22.8" r="2.4" fill="#00ccff"/>
+          <circle cx="24" cy="16.2" r="2.4" fill="#00ff9d"/>
+        </svg>
+        <span class="brand-text">autonomous<span>-researcher</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Quick start</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#related">Related</a>
+      </nav>
+      <a class="btn btn-small" href="https://github.com/keepdevops/autonomous-researcher">GitHub</a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Coficube · Fully local · Open source · Apache 2.0</p>
+          <h1 id="hero-title">autonomous-researcher</h1>
+          <p class="lede">Research a question with a local language model that searches the web, reads pages, and writes a cited Markdown report.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Install</a>
+            <a class="btn btn-ghost" href="https://github.com/keepdevops/autonomous-researcher/releases">Releases</a>
+          </div>
+          <ul class="facts" aria-label="Stack highlights">
+            <li>llama.cpp</li>
+            <li>SearXNG</li>
+            <li>Cited Markdown</li>
+            <li>No cloud LLM APIs</li>
+          </ul>
+          <p class="fine">Copyright 2026 Bret Kuhne, Coficube LLC. Licensed under the <a href="https://github.com/keepdevops/autonomous-researcher/blob/main/LICENSE">Apache License 2.0</a>. Inference runs on local llama.cpp servers; web search goes through a local SearXNG instance.</p>
+        </div>
+
+        <figure class="stage" aria-labelledby="pipeline-title">
+          <div class="stage-top">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="stage-name">Research pipeline</span>
+            <span class="approx">Plan A</span>
+          </div>
+          <svg class="pipeline" viewBox="0 0 420 280" role="img" aria-labelledby="pipeline-title pipeline-desc">
+            <title id="pipeline-title">Approximate Plan A research pipeline</title>
+            <desc id="pipeline-desc">Six stages in sequence: plan, search, ingest, synthesize, verify, and report. A highlight moves along the path.</desc>
+            <g class="edges">
+              <path class="edge" d="M 50 70 L 130 70"/>
+              <path class="edge" d="M 130 70 L 210 70"/>
+              <path class="edge" d="M 210 70 L 290 70"/>
+              <path class="edge" d="M 290 70 L 370 70"/>
+              <path class="edge" d="M 370 70 L 370 190"/>
+              <path class="edge" d="M 370 190 L 210 190"/>
+              <path class="flow beat-0" d="M 50 70 L 130 70"/>
+              <path class="flow beat-1" d="M 130 70 L 210 70"/>
+              <path class="flow beat-2" d="M 210 70 L 290 70"/>
+              <path class="flow beat-3" d="M 290 70 L 370 70"/>
+              <path class="flow beat-4" d="M 370 70 L 370 190"/>
+              <path class="flow beat-5" d="M 370 190 L 210 190"/>
+            </g>
+            <g class="node beat-0" id="node-plan">
+              <circle class="node-halo" cx="50" cy="70" r="24"/>
+              <circle class="node-ring" cx="50" cy="70" r="14"/>
+              <circle class="node-core" cx="50" cy="70" r="5"/>
+              <text x="50" y="104">Plan</text>
+            </g>
+            <g class="node beat-1" id="node-search">
+              <circle class="node-halo" cx="130" cy="70" r="24"/>
+              <circle class="node-ring" cx="130" cy="70" r="14"/>
+              <circle class="node-core" cx="130" cy="70" r="5"/>
+              <text x="130" y="104">Search</text>
+            </g>
+            <g class="node beat-2" id="node-ingest">
+              <circle class="node-halo" cx="210" cy="70" r="24"/>
+              <circle class="node-ring" cx="210" cy="70" r="14"/>
+              <circle class="node-core" cx="210" cy="70" r="5"/>
+              <text x="210" y="104">Ingest</text>
+            </g>
+            <g class="node beat-3" id="node-synth">
+              <circle class="node-halo" cx="290" cy="70" r="24"/>
+              <circle class="node-ring" cx="290" cy="70" r="14"/>
+              <circle class="node-core" cx="290" cy="70" r="5"/>
+              <text x="290" y="104">Synthesize</text>
+            </g>
+            <g class="node beat-4" id="node-verify">
+              <circle class="node-halo" cx="370" cy="70" r="24"/>
+              <circle class="node-ring" cx="370" cy="70" r="14"/>
+              <circle class="node-core" cx="370" cy="70" r="5"/>
+              <text x="370" y="104">Verify</text>
+            </g>
+            <g class="node beat-5" id="node-report">
+              <circle class="node-halo" cx="210" cy="190" r="24"/>
+              <circle class="node-ring" cx="210" cy="190" r="14"/>
+              <circle class="node-core" cx="210" cy="190" r="5"/>
+              <text x="210" y="224">Report</text>
+            </g>
+          </svg>
+          <p class="who" aria-hidden="true">
+            <span class="who-label">Stage</span>
+            <span class="beat-0">Plan</span>
+            <span class="beat-1">Search</span>
+            <span class="beat-2">Ingest</span>
+            <span class="beat-3">Synthesize</span>
+            <span class="beat-4">Verify</span>
+            <span class="beat-5" data-still>Report</span>
+          </p>
+          <figcaption>Animated stand-in for Plan A: search → ingest → cited synthesis → claim verification → report. Details live in docs/ARCHITECTURE.md.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <p class="kicker">Demo</p>
+        <h2 id="demo-title">See it in action.</h2>
+        <p class="section-lead">A short narrated walkthrough of autonomous-researcher.</p>
+        <figure class="demo-figure">
+          <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1280" height="720">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <figcaption>A local research run that searches the web and writes a cited Markdown report.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="kicker">What it does</p>
+        <h2 id="features-title">Ask a question. Get a cited report.</h2>
+        <p class="section-lead">A fully local research agent. The default Plan A path searches the web, reads pages, synthesizes a Markdown report, and checks claims against sources , without cloud LLM APIs.</p>
+        <div class="card-grid features">
+          <article class="card">
+            <h3>Local LLM via llama.cpp</h3>
+            <p>Plan A runs one local llama-server per role (planner, synthesizer, verifier, and embedder when configured) from <code>config/roles.toml</code>. A missing or wrong bot pauses the run; there is no fallback to another model.</p>
+          </article>
+          <article class="card">
+            <h3>Local web search</h3>
+            <p>Queries run through a local SearXNG instance (which may call public search engines). An optional YaCy index can sit beside it so part of search stays on pages you have crawled yourself.</p>
+          </article>
+          <article class="card">
+            <h3>Cited Markdown reports</h3>
+            <p>Plan A synthesizes a report with claims, ranks retrieved chunks into a source budget, and verifies claims against evidence. Unsupported claims can block publishing unless <code>RESEARCH_ALLOW_UNVERIFIED=1</code>.</p>
+          </article>
+          <article class="card">
+            <h3>CLI and web UI</h3>
+            <p>Run from the CLI with <code>./run.sh</code>, or open the FastAPI web UI on <code>http://127.0.0.1:8800</code> with live events at <code>/monitor</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Plan, search, ingest, verify, report</h2>
+        <p class="section-lead">By default <code>research()</code> runs Plan A (<code>RESEARCH_MODE=plan_a</code>): plan → search → ingest → synthesize → verify → revise → critique → finalize. Set <code>RESEARCH_MODE=legacy</code> for the original single-model tool loop (<code>search_web</code>, <code>read_url</code>, <code>write_file</code>) with no claim verification.</p>
+        <ol class="flow-list">
+          <li>
+            <span class="step-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Plan</h3>
+              <p>The planner turns your question into a small set of search queries (about 2–3).</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Search</h3>
+              <p>SearXNG returns candidate URLs; results can be cached and paced locally between live requests.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Ingest</h3>
+              <p>Pages are fetched and chunked (default up to 5 pages per question via <code>RESEARCH_MAX_URLS</code>). With an embedder role, ranking uses embeddings and ingest can refine chunk boundaries with semantic splits.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Synthesize and verify</h3>
+              <p>Chunks are ranked into the synthesizer’s <code>source_budget_tokens</code>. The verifier scores each claim; below-threshold claims can be revised or dropped for <code>RESEARCH_REVISE_ROUNDS</code> rounds (default 1).</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">05</span>
+            <div>
+              <h3>Finalize</h3>
+              <p>The report ships with a claim-verification footer. Unsupported claims block the run unless overridden. With <code>RESEARCH_PERSIST_MEMORY=1</code>, the report can also be saved via the personal-memory-agent path.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="fine" style="margin-top:1.25rem">Full diagram and walkthrough: <a href="https://github.com/keepdevops/autonomous-researcher/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="start" aria-labelledby="start-title">
+      <div class="wrap start-grid">
+        <div>
+          <p class="kicker">Quick start</p>
+          <h2 id="start-title">Install once, then research.</h2>
+          <p class="section-lead">Default mode is Plan A. Install from Releases, point <code>llama_binary</code> (in <code>config/roles.local.toml</code> or <code>LLAMA_BINARY</code>) at a built llama-server, download the GGUFs, then bring services up. Docker is required for SearXNG.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/keepdevops/autonomous-researcher/releases">Download release</a>
+            <a class="btn btn-ghost" href="https://github.com/keepdevops/autonomous-researcher/blob/main/INSTALL.md">Install guide</a>
+          </div>
+        </div>
+        <div>
+          <pre class="pre" tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/keepdevops/autonomous-researcher/main/install.sh | bash
+# set llama_binary in config/roles.local.toml (or LLAMA_BINARY)
+ar-download-models
+ar-start-all "What changed in Python 3.13?"
+ar-stop
+
+# or start Plan A pieces manually
+DETACH=1 ar-start-searxng
+ar-start-bots
+ar-run "Summarize the latest on &lt;topic&gt;"
+ar-serve   # web UI on http://127.0.0.1:8800</code></pre>
+          <p class="fine" style="margin-top:0.85rem">An accepted eval is already committed for the default config. After changing roles, prompts, or the verify threshold, re-accept with <code>.venv/bin/python -m eval gate --accept</code> (bots up), or set <code>RESEARCH_SKIP_EVAL=1</code> to proceed with an unevaluated stamp. Legacy single-model mode: <code>RESEARCH_MODE=legacy</code> with <code>./start-llm.sh</code> on <code>:8081</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requirements" aria-labelledby="requirements-title">
+      <div class="wrap">
+        <p class="kicker">Requirements</p>
+        <h2 id="requirements-title">What you need on the machine</h2>
+        <p class="section-lead">Plan A defaults from <code>config/roles.toml</code>, the README per-bot section, and the ports tables.</p>
+        <ul class="req-list">
+          <li>Python 3.11+ (<code>tomllib</code> is required)</li>
+          <li>llama.cpp <code>llama-server</code> binary (set via <code>llama_binary</code> or <code>LLAMA_BINARY</code>)</li>
+          <li>Plan A GGUFs from <code>config/roles.toml</code> / <code>config/models.json</code> (planner Qwen3.5 4B on <code>:8086</code>, synthesizer Gemma 4 26B-A4B on <code>:8084</code>, verifier JevK5 4B on <code>:8085</code>, embedder nomic-embed-text-v1.5 on <code>:8082</code>; files under <code>MODEL_DIR</code>, default <code>~/test-llama/models</code>)</li>
+          <li>Docker (for SearXNG on <code>:8888</code>; YaCy on <code>:8090</code> is optional)</li>
+          <li>Web UI on <code>:8800</code> when using <code>./serve.sh</code></li>
+          <li>Legacy mode only: a single GGUF via <code>./start-llm.sh</code> on <code>:8081</code> (README default Meta-Llama-3.1-8B-Instruct-Q4_K_M)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="related" aria-labelledby="related-title">
+      <div class="wrap related-grid">
+        <div>
+          <p class="kicker">Coficube products</p>
+          <h2 id="related-title">Same family, different job</h2>
+          <p class="section-lead">autonomous-researcher is the local research agent. Cofiswarm Desktop is the multi-agent workbench for local LLMs on your own machine.</p>
+        </div>
+        <div class="related-card">
+          <h3>Cofiswarm Desktop</h3>
+          <p>A private AI dev team that runs on your own machine , specialized agents, orchestration modes, and a live message graph.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop site</a>
+            <a class="btn btn-ghost" href="https://github.com/keepdevops/autonomous-researcher">This repo on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand-text">autonomous<span>-researcher</span></p>
+        <p>Built by Bret Kuhne, Coficube LLC</p>
+        <p class="fine">Copyright 2026 Bret Kuhne, Coficube LLC</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/keepdevops/autonomous-researcher/blob/main/LICENSE">Apache License 2.0</a></li>
+        <li><a href="https://github.com/keepdevops/autonomous-researcher">GitHub</a></li>
+        <li><a href="https://github.com/keepdevops/autonomous-researcher/blob/main/README.md">README</a></li>
+        <li><a href="https://github.com/keepdevops/autonomous-researcher/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+        <li><a href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
